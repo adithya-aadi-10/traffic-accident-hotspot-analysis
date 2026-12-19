@@ -1,0 +1,3 @@
+area_type,records,mean_risk_probability,median_risk_probability,high_risk_count,high_risk_percentage
+Not Assigned to DBSCAN Hotspot,17247,0.9597774182222994,0.96873546,17247,100.0
+DBSCAN Hotspot,17372,0.9852516145371862,0.9898521,17372,100.0
