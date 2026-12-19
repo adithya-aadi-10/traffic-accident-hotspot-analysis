@@ -10,7 +10,7 @@ from modules.hotspot_map import build_map
 def render(d, cache, error):
     header(
         "Hotspot map",
-        "Choose a marker or search by ID. The grid works offline. Street tiles need internet.",
+        "Select a marker or search by ID to inspect a location. Use the layers menu for the heatmap or offline grid.",
     )
     rows, h, info = filters(d, "map")
     left, right = st.columns([1.85, 1], gap="medium")

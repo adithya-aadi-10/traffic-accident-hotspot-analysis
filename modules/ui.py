@@ -24,7 +24,7 @@ def html(markup):
 
 def header(title, description):
     html(
-        f'<div class="head"><div><div class="kicker">NYC region &nbsp; / &nbsp; Historical analysis</div>'
+        f'<div class="head titlebar"><div><div class="kicker">New York City region &nbsp; / &nbsp; Historical data</div>'
         f'<h1>{title}</h1><div class="desc">{description}</div></div>'
         f'<span class="period">{icon(4)} Oct 2016 – Aug 2019</span></div>'
     )

@@ -34,7 +34,10 @@ except (OSError, ValueError, KeyError, AttributeError) as exc:
 
 def screen(name):
     def render():
-        importlib.import_module("views." + name).render(study, cache, error)
+        view = importlib.import_module("views." + name)
+        if name == "overview":
+            return view.render(study, cache, error, pages[1])
+        view.render(study, cache, error)
 
     render.__name__ = name
     return render
@@ -57,18 +60,18 @@ pages = [
 ]
 current = st.navigation(pages, position="hidden")
 with st.sidebar:
-    html("""<div class="brand"><svg width="37" height="40" viewBox="0 0 36 40" fill="none">
-    <path d="M18 38C15 34 3 23 3 16a15 15 0 0130 0c0 7-12 18-15 22" fill="#52DAC0"/>
-    <path d="M10 21v-4h5v-5h7v-3M22 12v9h5" stroke="#102941" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="10" cy="22" r="2.8" fill="#102941"/><circle cx="22" cy="9" r="2.8" fill="#102941"/></svg>
-    <div>Traffic Atlas<small>Road safety research</small></div></div><div class="sidecap">Workspace</div>""")
-    for i, p in enumerate(pages):
-        if i == 4:
-            html('<div class="sidecap">Resources</div>')
-        st.page_link(p, use_container_width=True)
-    shap_status = f"{len(cache):,} explanations" if cache is not None else "SHAP file pending"
-    html(
-        f'<div class="context"><strong>Conference dataset</strong><br>ICMLDE 2026 · Paper 1468<br>'
-        f"<span>●</span> &nbsp; Historical results<br>{shap_status}</div>"
-    )
+    html("""<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+    <rect width="40" height="40" rx="11" fill="#346CFF"/>
+    <path d="M7 12L16 8L24 12L33 8V28L24 32L16 28L7 32Z" fill="#FFF"/>
+    <path d="M16 8L24 12V32L16 28Z" fill="#B8D4FF"/>
+    <path d="M10 24L17 17L22 21L30 14" stroke="#255BE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><div>Traffic Atlas<small>Road safety analytics</small></div></div>""")
+    for title, group in [("Analysis", [0, 1, 3, 2]), ("Resources", [4, 5])]:
+        html(f'<div class="sidecap">{title}</div>')
+        for i in group:
+            st.page_link(pages[i], use_container_width=True)
+    html("""<div class="context"><div class="sidecap">Research dataset</div>
+    <strong>New York City region</strong><div>Oct 2016 – Aug 2019</div>
+    <div class="study">ICMLDE 2026 &nbsp; · &nbsp; Paper 1468</div></div>""")
 current.run()
+html('<div class="credit">Traffic Atlas &nbsp; / &nbsp; Amrita Vishwa Vidyapeetham &nbsp; · &nbsp; Amaravati</div>')

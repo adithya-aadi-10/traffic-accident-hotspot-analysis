@@ -1,15 +1,15 @@
 [theme]
 base="light"
-primaryColor="#087F79"
-backgroundColor="#F3F6FA"
+primaryColor="#255BE7"
+backgroundColor="#F4F6FA"
 secondaryBackgroundColor="#FFFFFF"
 textColor="#162E49"
 font="sans serif"
 [theme.sidebar]
-backgroundColor="#102941"
+backgroundColor="#101C34"
 secondaryBackgroundColor="#1E405D"
 textColor="#EEF6FF"
-primaryColor="#4ED6BB"
+primaryColor="#97B9FF"
 [browser]
 gatherUsageStats=false
 [client]

@@ -47,37 +47,56 @@ class Grid(folium.map.Layer):
         self._name = "Grid"
 
 
-def build_map(sites, focus=None):
+def build_map(sites, focus=None, preview=False):
     latlon = sites[["centroid_lat", "centroid_lon"]].to_numpy().tolist()
     m = folium.Map(
-        location=latlon[0], tiles=None, zoom_start=10, control_scale=True, zoom_snap=0.25
+        location=latlon[0], tiles=None, zoom_start=10, control_scale=not preview, zoom_snap=0.25, scroll_wheel_zoom=not preview
     )
     m.default_js = [("leaflet", asset("leaflet.min.js", "text/javascript"))]
-    m.default_css = [("leaflet", asset("leaflet.css", "text/css"))]
-    Grid().add_to(m)
-    folium.TileLayer("OpenStreetMap", name="Streets · online", show=False, max_zoom=18).add_to(m)
-    heat = HeatMap(
-        [
-            [s.centroid_lat, s.centroid_lon, sqrt(s.selected_count / sites.selected_count.max())]
-            for s in sites.itertuples()
-        ],
-        name="Record heatmap",
-        radius=30,
-        blur=22,
-        max_zoom=10,
-        min_opacity=0.2,
-        show=False,
-    )
-    # Keep both scripts in order, loaded only from the bundled files.
-    heat.default_js = []
-    m.default_js.append(("leaflet_heat", asset("leaflet-heat.js", "text/javascript")))
-    heat.add_to(m)
+    m.default_css = [("leaflet_css", asset("leaflet.css", "text/css"))]
+    if preview:
+        # Keep a coordinate reference visible even when map tiles are unavailable.
+        Grid().add_to(m)
+    else:
+        grid = Grid()
+        grid.show = False
+        grid.add_to(m)
+    folium.TileLayer("OpenStreetMap", name="Streets", show=True, max_zoom=19).add_to(m)
+    m.get_root().header.add_child(folium.Element("""<style>
+    .leaflet-tile-pane{filter:saturate(.34) contrast(.90) brightness(1.055)}
+    .leaflet-container{background:#eaf0f6;font-family:Arial,sans-serif}
+    .leaflet-bar,.leaflet-control-layers{border:0!important;border-radius:8px!important;box-shadow:0 2px 8px #172b4930!important;overflow:hidden}
+    .leaflet-bar a{color:#1a345c!important}
+    .leaflet-tooltip{font-size:12px;border:0;padding:9px 12px;border-radius:7px;color:#122342}
+    .leaflet-control-attribution{font-size:10px!important}
+    </style>"""))
+    if not preview:
+        heat = HeatMap(
+            [
+                [s.centroid_lat, s.centroid_lon, sqrt(s.selected_count / sites.selected_count.max())]
+                for s in sites.itertuples()
+            ],
+            name="Record heatmap",
+            radius=30,
+            blur=22,
+            max_zoom=10,
+            min_opacity=0.2,
+            show=False,
+        )
+        # Keep both scripts in order, loaded only from the bundled files.
+        heat.default_js = []
+        m.default_js.append(("leaflet_heat", asset("leaflet-heat.js", "text/javascript")))
+        heat.add_to(m)
     group = folium.FeatureGroup(name="Hotspots").add_to(m)
     for s in sites.itertuples():
         chosen = focus == s.cluster_id
+        if preview:
+            folium.CircleMarker([s.centroid_lat, s.centroid_lon], radius=11,
+                stroke=False, fill=True, fill_color=COLORS[s.hotspot_risk_class],
+                fill_opacity=.17, interactive=False).add_to(group)
         folium.CircleMarker(
             [s.centroid_lat, s.centroid_lon],
-            radius=10 if chosen else 6.5,
+            radius=10 if chosen else (5 if preview else 6.5),
             tooltip=f"Hotspot #{s.cluster_id} · {s.hotspot_risk_class} · {s.risk_aware_score:.5f} · {s.selected_count:,} records",
             color="#132E49" if chosen else "#ffffff",
             weight=3 if chosen else 1.6,
@@ -85,9 +104,10 @@ def build_map(sites, focus=None):
             fill_color=COLORS[s.hotspot_risk_class],
             fill_opacity=0.92,
         ).add_to(group)
-    folium.LayerControl(collapsed=False).add_to(m)
+    if not preview:
+        folium.LayerControl(collapsed=False).add_to(m)
     if focus is None:
-        m.fit_bounds(latlon, padding=(40, 40), max_zoom=13)
+        m.fit_bounds(latlon, padding=(18, 18) if preview else (40, 40), max_zoom=13)
     else:
         p = sites[sites.cluster_id.eq(focus)].iloc[0]
         m.fit_bounds([[p.centroid_lat, p.centroid_lon]] * 2, max_zoom=12)

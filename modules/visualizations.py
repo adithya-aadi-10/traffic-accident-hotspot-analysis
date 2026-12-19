@@ -4,8 +4,8 @@ from .data_loader import COLORS, TIERS
 from .analytics import series
 from .explanation_generator import NAMES, FEATURES
 
-TEAL = "#07877F"
-BLUE = "#436FB7"
+TEAL = "#2B61EB"
+BLUE = "#079889"
 INK = "#173753"
 RED = "#CE4958"
 GRID = "#E7EFF4"
@@ -16,7 +16,7 @@ def style(fig, height=255):
         template="plotly_white",
         height=height,
         margin=dict(l=5, r=14, t=12, b=8),
-        font=dict(family="Arial, sans-serif", color="#576C81", size=12),
+        font=dict(family="Inter, Segoe UI, Arial, sans-serif", color="#576C81", size=12),
         hoverlabel=dict(bgcolor=INK, font_color="white", bordercolor=INK),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -57,6 +57,9 @@ def trends(groups, period="Month", height=260, measure="score"):
     fig.update_yaxes(tickformat=".3f" if measure == "score" else ",d")
     if period == "Month":
         fig.update_xaxes(tickformat="%b '%y", nticks=7)
+        if len(groups) == 1 and measure == "score":
+            fig.update_traces(mode="lines", fill="tozeroy", fillcolor="rgba(43,97,235,0.08)")
+            fig.update_yaxes(range=[s.score.min()-0.003, s.score.max()+0.003])
     if period == "Hour":
         fig.update_xaxes(tickangle=-45, nticks=12)
     if period == "Weekday":
@@ -71,7 +74,7 @@ def donut(sites):
             labels=TIERS,
             values=[counts.get(k, 0) for k in TIERS],
             sort=False,
-            hole=0.74,
+            hole=0.76,
             direction="clockwise",
             rotation=0,
             marker=dict(colors=list(COLORS.values()), line=dict(color="white", width=3)),
@@ -79,7 +82,7 @@ def donut(sites):
             hovertemplate="%{label}<br>%{value} · %{percent}<extra></extra>",
         )
     )
-    style(f, 232)
+    style(f, 198)
     f.add_annotation(
         x=0.5,
         y=0.51,
