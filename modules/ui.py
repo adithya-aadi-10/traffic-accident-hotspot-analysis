@@ -24,9 +24,9 @@ def html(markup):
 
 def header(title, description):
     html(
-        f'<div class="head titlebar"><div><div class="kicker">New York City region &nbsp; / &nbsp; Historical data</div>'
-        f'<h1>{title}</h1><div class="desc">{description}</div></div>'
-        f'<span class="period">{icon(4)} Oct 2016 – Aug 2019</span></div>'
+        f'<div class="head titlebar"><div><div class="kicker">{icon(2)} NYC region <span> / </span> Historical data</div>'
+        f'<h1>{title}</h1><div class="desc">{description}</div>'
+        f'<span class="period">{icon(4)} Oct 2016 – Aug 2019</span></div></div>'
     )
 
 
@@ -45,9 +45,10 @@ def cards(values):
     html(
         '<div class="kpis">'
         + "".join(
-            f'<div class="kpi"><div class="row">{label}<span class="glyph i{i}">{icon(i)}</span></div>'
-            f'<div class="num">{number}</div><div class="sub">{sub}</div></div>'
-            for i, (label, number, sub) in enumerate(values)
+            f'<div class="kpi stat{i}"><div class="row">{label}<span class="glyph i{i}">{icon(i)}</span></div>'
+            f'<div class="num">{number}</div><div class="sub">{sub}</div>'
+            f'<div class="meter" aria-hidden="true"><i style="width:{share:.3%}"></i></div></div>'
+            for i, (label, number, sub, share) in enumerate(values)
         )
         + "</div>"
     )

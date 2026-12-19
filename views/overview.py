@@ -16,11 +16,12 @@ def render(d, cache, error, map_page):
     r, h = d.risk, d.sites
     header("Traffic risk overview",
            "Historical model scores across road segments and accident hotspots.")
+    high = h.hotspot_risk_class.eq(TIERS[0]).sum()
     cards([
-        ("Total predictions", f"{d.total:,}", f"{d.accidents:,} severity records"),
-        ("Risk records", f"{len(r):,}", f"{r.is_hotspot.sum():,} linked to hotspots"),
-        ("Hotspots", str(len(h)), f"{h.hotspot_risk_class.eq(TIERS[0]).sum()} in the highest tier"),
-        ("Mean risk score", f"{r.risk_prob.mean():.4f}", "Model score on a 0–1 scale"),
+        ("Total predictions", f"{d.total:,}", f"{d.accidents:,} severity · {d.accidents / d.total:.1%}", d.accidents / d.total),
+        ("Risk records", f"{len(r):,}", f"{r.is_hotspot.sum():,} in hotspots · {r.is_hotspot.mean():.1%}", r.is_hotspot.mean()),
+        ("Hotspots", str(len(h)), f"{high} high risk · {high / len(h):.1%}", high / len(h)),
+        ("Mean risk score", f"{r.risk_prob.mean():.4f}", "Model score on a 0–1 scale", r.risk_prob.mean()),
     ])
     a, b = st.columns([1.85, 1], gap="medium")
     with a.container(border=True, key="surface_map_preview"):
