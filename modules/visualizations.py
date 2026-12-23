@@ -4,20 +4,20 @@ from .data_loader import COLORS, TIERS
 from .analytics import series
 from .explanation_generator import NAMES, FEATURES
 
-TEAL = "#2B61EB"
-BLUE = "#079889"
-INK = "#173753"
-RED = "#CE4958"
-GRID = "#E7EFF4"
+TEAL = "#71ACFF"
+BLUE = "#39D7BF"
+INK = "#EBF4FF"
+RED = "#FF7186"
+GRID = "#283A51"
 
 
 def style(fig, height=255):
     fig.update_layout(
-        template="plotly_white",
+        template="plotly_dark",
         height=height,
         margin=dict(l=5, r=14, t=12, b=8),
-        font=dict(family="Inter, Segoe UI, Arial, sans-serif", color="#576C81", size=12),
-        hoverlabel=dict(bgcolor=INK, font_color="white", bordercolor=INK),
+        font=dict(family="Inter, Segoe UI, Arial, sans-serif", color="#B8CAE2", size=12),
+        hoverlabel=dict(bgcolor="#182945", font_color="white", bordercolor=INK),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
@@ -47,7 +47,7 @@ def trends(groups, period="Month", height=260, measure="score"):
                     **kw,
                     mode="lines+markers",
                     line=dict(color=color, width=2.6),
-                    marker=dict(size=5, color=color, line=dict(width=1, color="#ffffff")),
+                    marker=dict(size=5, color=color, line=dict(width=1, color="#111E31")),
                 )
             )
         else:
@@ -58,7 +58,7 @@ def trends(groups, period="Month", height=260, measure="score"):
     if period == "Month":
         fig.update_xaxes(tickformat="%b '%y", nticks=7)
         if len(groups) == 1 and measure == "score":
-            fig.update_traces(mode="lines", fill="tozeroy", fillcolor="rgba(43,97,235,0.08)")
+            fig.update_traces(mode="lines", fill="tozeroy", fillcolor="rgba(85,155,255,0.14)")
             fig.update_yaxes(range=[s.score.min()-0.003, s.score.max()+0.003])
     if period == "Hour":
         fig.update_xaxes(tickangle=-45, nticks=12)
@@ -77,7 +77,7 @@ def donut(sites):
             hole=0.76,
             direction="clockwise",
             rotation=0,
-            marker=dict(colors=list(COLORS.values()), line=dict(color="white", width=3)),
+            marker=dict(colors=list(COLORS.values()), line=dict(color="#111E31", width=3)),
             textinfo="none",
             hovertemplate="%{label}<br>%{value} · %{percent}<extra></extra>",
         )
@@ -90,7 +90,7 @@ def donut(sites):
         yref="paper",
         showarrow=False,
         align="center",
-        text=f'<span style="font-size:32px;color:#183453"><b>{len(sites)}</b></span><br>hotspots',
+        text=f'<span style="font-size:32px;color:#EFF6FF"><b>{len(sites)}</b></span><br>hotspots',
     )
     return f
 

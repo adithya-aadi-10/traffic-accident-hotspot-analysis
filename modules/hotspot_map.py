@@ -29,7 +29,7 @@ class Grid(folium.map.Layer):
       let step=Math.pow(10,Math.floor(Math.log10((br.lng-tl.lng)/2)));
       if((br.lng-tl.lng)/step>9)step*=5;
       else if((br.lng-tl.lng)/step>5)step*=2;
-      g.fillStyle='#EBF2F6';g.fillRect(0,0,w,w);g.lineWidth=1;g.font='11px Arial';g.fillStyle='#859BAE';g.strokeStyle='#CFDFE8';
+      g.fillStyle='#101C30';g.fillRect(0,0,w,w);g.lineWidth=1;g.font='11px Arial';g.fillStyle='#859BAE';g.strokeStyle='#24344A';
       const fmt=n=>n.toFixed(Math.max(0,-Math.floor(Math.log10(step))))+'°';
       for(let l=Math.ceil(tl.lng/step)*step;l<br.lng;l+=step){
          let x=map.project([0,l],z).x-base.x;g.beginPath();g.moveTo(x,0);g.lineTo(x,w);g.stroke();g.fillText(fmt(l),x+5,18);
@@ -63,12 +63,14 @@ def build_map(sites, focus=None, preview=False):
         grid.add_to(m)
     folium.TileLayer("OpenStreetMap", name="Streets", show=True, max_zoom=19).add_to(m)
     m.get_root().header.add_child(folium.Element("""<style>
-    .leaflet-tile-pane{filter:saturate(.34) contrast(.90) brightness(1.055)}
-    .leaflet-container{background:#eaf0f6;font-family:Arial,sans-serif}
+    img.leaflet-tile{filter:invert(1) hue-rotate(180deg) saturate(.55) brightness(1.2) contrast(.84)}
+    .leaflet-container{background:#101C30;font-family:Arial,sans-serif}
     .leaflet-bar,.leaflet-control-layers{border:0!important;border-radius:8px!important;box-shadow:0 2px 8px #172b4930!important;overflow:hidden}
-    .leaflet-bar a{color:#1a345c!important}
+    .leaflet-bar a{color:#dcecff!important}
     .leaflet-tooltip{font-size:12px;border:0;padding:9px 12px;border-radius:7px;color:#122342}
     .leaflet-control-attribution{font-size:10px!important}
+    .leaflet-bar a,.leaflet-control-layers,.leaflet-tooltip,.leaflet-control-attribution,.leaflet-control-scale-line{background:#101e32!important;color:#dae9ff!important;border-color:#324760!important}
+    .leaflet-control-attribution a{color:#8cbeff!important}.leaflet-control-layers input{accent-color:#579cff}
     </style>"""))
     if not preview:
         heat = HeatMap(
@@ -98,7 +100,7 @@ def build_map(sites, focus=None, preview=False):
             [s.centroid_lat, s.centroid_lon],
             radius=10 if chosen else (5 if preview else 6.5),
             tooltip=f"Hotspot #{s.cluster_id} · {s.hotspot_risk_class} · {s.risk_aware_score:.5f} · {s.selected_count:,} records",
-            color="#132E49" if chosen else "#ffffff",
+            color="#ffffff" if chosen else "#10203a",
             weight=3 if chosen else 1.6,
             fill=True,
             fill_color=COLORS[s.hotspot_risk_class],

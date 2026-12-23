@@ -7,7 +7,8 @@ import numpy as np
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
-from .data_loader import TITLE, COLORS, TIERS, require
+from .data_loader import TITLE, TIERS, require
+COLORS = dict(zip(TIERS, ["#B22B43","#935606","#067360"]))
 from .analytics import series, rank
 from .explanation_generator import scoped, describe, MIN_N, importance
 

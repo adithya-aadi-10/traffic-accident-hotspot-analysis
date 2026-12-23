@@ -132,3 +132,34 @@
  .kpi{padding:12px;display:flex;flex-direction:column}.kpi .sub{flex:1}
  .section{gap:6px}.section:before{height:14px;width:3px}
 }
+
+/* Night atlas */
+:root{color-scheme:dark;--ink:#eff6ff;--sub:#a1b5ce;--line:#26374f;--blue:#75acff;--navy:#0b1425;--panel:#101d30}
+[data-testid="stAppViewContainer"],[data-testid="stMain"]{background:radial-gradient(ellipse at 65% 0%,#122545 0,transparent 57%),#080f1c;color:#dbe8fa}
+[data-testid="stSidebar"]{background:linear-gradient(165deg,#112440 0%,#0b1528 34%,#080f1e);border-right:1px solid #22334c}
+.titlebar{background:linear-gradient(105deg,#112950,#102e61 46%,#154788);box-shadow:inset 0 0 0 1px #395984,0 12px 32px #0002}
+.titlebar:before{opacity:.84}
+.sidecap{margin:18px 12px 13px}
+.context{background:linear-gradient(130deg,#172943,#0f1c31);margin-top:20px}
+[data-testid="stMain"] [class*="st-key-surface_"],[data-testid="stMain"] [data-testid="stExpander"]{background:linear-gradient(145deg,#122137,#0e192b);border-color:var(--line)!important;box-shadow:0 9px 28px #02071330}
+.section,.legend strong,.tiers b,.kpi .num{color:var(--ink)}
+.hint,.sub,.credit,.mapkey,.legend,.tiers>div,.tiers em,.kpi .row{color:#b2c4dc}
+.credit,.tiers>div{border-color:var(--line)}
+.tiers>div em,.tiers>div:hover{background:#1b2d47}
+.kpi{--tone:#71abff;--tint:#172f54;background:linear-gradient(218deg,var(--tint),#111f33 60%);box-shadow:0 5px 15px #02081030}
+.stat1{--tone:#41e1c4;--tint:#103638}.stat2{--tone:#ff778e;--tint:#392335}.stat3{--tone:#b49aff;--tint:#2a254a}
+.kpi .glyph{background:#08142777;color:var(--tone);box-shadow:inset 0 0 0 1px #ffffff12}
+.kpi .meter{background:#263851}.meter i{box-shadow:0 0 9px var(--tone)}
+.section:before{background:#70a7ff}
+.note{background:#132b48;color:#c4dfff;border-color:#599bff}
+.st-key-surface_map_preview iframe{outline-color:#36506a}
+[data-testid="stMain"] [data-testid="stPlotlyChart"]{color-scheme:dark}
+[data-testid="stMain"] [data-baseweb="select"]>div,[data-testid="stMain"] [data-baseweb="input"]{background:#0c1628;border-color:#30445f}
+[data-testid="stMain"] button[kind="secondary"],[data-testid="stMain"] button[kind="secondaryFormSubmit"]{border-color:#385375;color:#d4e7ff;background:#172943}
+[data-testid="stMain"] button[kind="secondary"]:hover{background:#22416b;border-color:#79aefa}
+[data-testid="stMain"] [data-baseweb="tab-list"]{overflow-x:auto}
+[data-testid="stMain"] [data-baseweb="tab"]{flex-shrink:0}
+[data-testid="stMain"] [data-baseweb="tag"]{background:#22467c;color:#f2f7ff}
+[data-testid="stMain"] [data-testid="stMetric"]{border-left:2px solid #385f91;padding-left:12px}
+[data-testid="stMain"] [data-testid="stMetricValue"]{color:#f3f8ff;font-variant-numeric:tabular-nums}
+@media(max-width:680px){[data-testid="stMain"] [data-baseweb="tab-list"]{gap:12px}.titlebar .kicker{letter-spacing:.6px}.kpi .row{font-size:.76rem}}

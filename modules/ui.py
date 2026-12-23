@@ -22,11 +22,11 @@ def html(markup):
     st.markdown(markup, unsafe_allow_html=True)
 
 
-def header(title, description):
+def header(title, description, period="Oct 2016 – Aug 2019", source="Conference archive"):
     html(
-        f'<div class="head titlebar"><div><div class="kicker">{icon(2)} NYC region <span> / </span> Historical data</div>'
+        f'<div class="head titlebar"><div><div class="kicker">{icon(2)} NYC region <span> / </span> {source}</div>'
         f'<h1>{title}</h1><div class="desc">{description}</div>'
-        f'<span class="period">{icon(4)} Oct 2016 – Aug 2019</span></div></div>'
+        f'<span class="period">{icon(4)} {period}</span></div></div>'
     )
 
 

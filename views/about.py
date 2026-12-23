@@ -18,6 +18,12 @@ def render(d, cache, error):
     with st.container(border=True, key="surface_about_12"):
         section("Study and software architecture")
         st.image(str(ROOT / "documentation" / "Architecture.png"), width="stretch")
+    with st.expander("Which results belong to each experiment?", expanded=True):
+        st.markdown("""**Conference archive** · Overview, hotspot map, analytics and reports use the original 34,619 risk records and 78 mapped hotspots.
+
+**2019 evaluation** · Model results and permutation importance use saved outputs from the separate Kaggle implementation. Its spatial experiment uses gradient boosting predictions aggregated by road segment.
+
+**Colab workflow** · The preprocessing notebook prepares collision, weather and road data. The preparation notebook covers target handling, training-only SMOTEENN and feature selection. Notebook 2 specifies ten time steps and task-specific Kernel SHAP. Notebook 3 aggregates predictions by cluster. These notebooks contain code without saved run outputs. Import their CSV exports under Explainable AI and Model results to inspect them independently.""")
     with st.expander("How the original system works", expanded=True):
         st.markdown("""**Model.** Each risk input contains 12 ordered observations from one segment, with 17 variables per step. A 64-filter temporal convolution, max pooling, bidirectional LSTM and two-head self-attention form the shared representation. The network has a sigmoid risk head and a four-class severity head.
 

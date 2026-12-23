@@ -31,11 +31,7 @@ def upload(d):
     return None
 
 
-def render(d, cache, error):
-    header(
-        "Explainable AI",
-        "Inspect which inputs raised or lowered the model’s continuous risk score.",
-    )
+def archive(d, cache, error):
     if cache is None:
         with st.container(border=True, key="surface_explainable_ai_23"):
             section(
@@ -189,3 +185,16 @@ def render(d, cache, error):
     st.caption(
         "Contributions describe model behavior under a chosen background. They cannot establish crash causes or explain how DBSCAN formed a cluster."
     )
+
+
+def render(d, cache, error):
+    from modules.notebook_importance import show_permutation, show_groups
+    header("Explainable AI", "Explore the recorded feature rankings or load a matching SHAP export.",
+           "Validation & test results", "Model interpretation")
+    perf, groups, original = st.tabs(["Permutation importance", "Notebook 2 SHAP", "Conference SHAP"])
+    with perf:
+        show_permutation()
+    with groups:
+        show_groups()
+    with original:
+        archive(d, cache, error)

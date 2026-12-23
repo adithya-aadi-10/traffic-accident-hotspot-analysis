@@ -56,6 +56,7 @@ entries = [
     ("hotspot_analytics", "Analytics", "query_stats"),
     ("reports", "Reports", "download"),
     ("about", "About", "info"),
+    ("results", "Model results", "science"),
 ]
 pages = [
     st.Page(screen(key), title=label, icon=f":material/{sym}:", default=(i == 0))
@@ -69,12 +70,12 @@ with st.sidebar:
     <path d="M16 8L24 12V32L16 28Z" fill="#B8D4FF"/>
     <path d="M10 24L17 17L22 21L30 14" stroke="#255BE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg><div>Traffic Atlas<small>Road safety analytics</small></div></div>""")
-    for title, group in [("Analysis", [0, 1, 3, 2]), ("Resources", [4, 5])]:
+    for title, group in [("Analysis", [0, 1, 3, 6, 2]), ("Resources", [4, 5])]:
         html(f'<div class="sidecap">{title}</div>')
         for i in group:
             with st.container(key="active_nav" if current.url_path == pages[i].url_path else f"nav_{i}"):
                 st.page_link(pages[i], use_container_width=True)
-    html("""<div class="context"><div class="sidecap">Research dataset</div>
+    html("""<div class="context"><div class="sidecap">Conference archive</div>
     <strong>New York City region</strong><div>Oct 2016 – Aug 2019</div>
     <div class="study">ICMLDE 2026 &nbsp; · &nbsp; Paper 1468</div></div>""")
 current.run()

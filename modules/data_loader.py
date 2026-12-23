@@ -10,7 +10,7 @@ DATA = ROOT / "data"
 CACHE = ROOT / "outputs" / "shap_results" / "explanations.npz"
 TITLE = "AI-Powered Traffic Accident Risk Analysis and Explainable Hotspot Monitoring System"
 TIERS = ["High Risk", "Moderate Risk", "Low Risk"]
-COLORS = dict(zip(TIERS, ["#E64B57", "#EF9823", "#099B83"]))
+COLORS = dict(zip(TIERS, ["#FF677A", "#FFB44C", "#34D3B1"]))
 KEYS = ["segment_id", "datetime"]
 FILES = ("integrated_predictions", "hotspot_summary", "hotspot_comparison", "hotspot_rankings")
 

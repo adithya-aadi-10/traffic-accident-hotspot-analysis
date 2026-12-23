@@ -1,12 +1,12 @@
 [theme]
-base="light"
-primaryColor="#255BE7"
-backgroundColor="#F4F6FA"
-secondaryBackgroundColor="#FFFFFF"
-textColor="#162E49"
+base="dark"
+primaryColor="#679FFF"
+backgroundColor="#080F1C"
+secondaryBackgroundColor="#19283F"
+textColor="#EAF1FC"
 font="sans serif"
 [theme.sidebar]
-backgroundColor="#101C34"
+backgroundColor="#0B1425"
 secondaryBackgroundColor="#1E405D"
 textColor="#EEF6FF"
 primaryColor="#97B9FF"
