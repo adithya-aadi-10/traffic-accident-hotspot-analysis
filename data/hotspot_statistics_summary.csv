@@ -1,0 +1,17 @@
+metric,value
+prediction_rows,163795.0
+validated_rows,163795.0
+clustered_rows,163545.0
+noise_rows,250.0
+noise_rate,0.0015262981165481242
+number_of_clusters,16.0
+largest_cluster_size,157068.0
+median_cluster_size,54.0
+mean_cluster_risk_probability,0.48414811286010406
+low_risk_clusters,4.0
+moderate_risk_clusters,8.0
+high_risk_clusters,4.0
+risk_q1,0.4727139283065097
+risk_q3,0.4969489318903941
+dbscan_eps_km,0.5
+dbscan_min_samples,20.0

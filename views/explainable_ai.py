@@ -191,7 +191,10 @@ def render(d, cache, error):
     from modules.notebook_importance import show_permutation, show_groups
     header("Explainable AI", "Explore the recorded feature rankings or load a matching SHAP export.",
            "Validation & test results", "Model interpretation")
-    perf, groups, original = st.tabs(["Permutation importance", "Notebook 2 SHAP", "Conference SHAP"])
+    from modules.grouped import explain
+    current, perf, groups, original = st.tabs(["Extension SHAP", "Benchmark importance", "Import Kernel SHAP", "Conference SHAP"])
+    with current:
+        explain()
     with perf:
         show_permutation()
     with groups:

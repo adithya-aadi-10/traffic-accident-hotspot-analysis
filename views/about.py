@@ -23,14 +23,14 @@ def render(d, cache, error):
 
 **2019 evaluation** · Model results and permutation importance use saved outputs from the separate Kaggle implementation. Its spatial experiment uses gradient boosting predictions aggregated by road segment.
 
-**Colab workflow** · The preprocessing notebook prepares collision, weather and road data. The preparation notebook covers target handling, training-only SMOTEENN and feature selection. Notebook 2 specifies ten time steps and task-specific Kernel SHAP. Notebook 3 aggregates predictions by cluster. These notebooks contain code without saved run outputs. Import their CSV exports under Explainable AI and Model results to inspect them independently.""")
-    with st.expander("How the original system works", expanded=True):
+**Colab workflow** · The preprocessing notebook prepares collision, weather and road data. The preparation notebook covers target handling, training-only SMOTEENN and feature selection. Notebook 2 specifies ten time steps and task-specific Kernel SHAP. Notebook 3 aggregates predictions by cluster. The extension uses the supplied Notebook 2 checkpoint and Notebook 3 outputs. Exact grouped SHAP was computed separately for 50 sequences, using 16 training references. It differs from the proposed Kernel SHAP procedure.""")
+    with st.expander("How the conference model works", expanded=True):
         st.markdown("""**Model.** Each risk input contains 12 ordered observations from one segment, with 17 variables per step. A 64-filter temporal convolution, max pooling, bidirectional LSTM and two-head self-attention form the shared representation. The network has a sigmoid risk head and a four-class severity head.
 
 **Geography.** The original analysis took 8,655 risk records in the highest scoring quarter. DBSCAN used Haversine distance, a 1 km neighborhood, at least 20 samples and a Ball Tree index. It assigned 8,038 candidates to clusters and marked 617 as noise.
 
 **Integration.** The exported coordinate lookup matched 17,372 risk records to 78 clusters. This count includes lower-scoring records at the same coordinates. Each original hotspot score is the mean across its assigned records. Quartiles determine the relative tiers. The exported rank field covers the first 30 hotspots.""")
-    with st.expander("How to read SHAP"):
+    with st.expander("Conference archive · optional SHAP method"):
         st.write(
             "The explainer uses the trained risk head in inference mode. It swaps whole 12-step feature trajectories between one test sequence and a sample of training sequences. Each feature’s average marginal contribution is estimated over random orders and their reverses. The reference plus the 17 contributions should reproduce the model score."
         )
